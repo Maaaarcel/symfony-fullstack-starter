@@ -7,8 +7,8 @@ namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 return App::config([
     'framework' => [
         'default_locale' => 'en',
-        'translator' => [
-            'default_path' => '%kernel.project_dir%/translations',
-        ],
+    ],
+    'translation' => [
+        'default_path' => '%kernel.project_dir%/translations',
     ],
 ]);

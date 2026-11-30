@@ -18,16 +18,6 @@ return App::config([
             'identity_generation_preferences' => [
                 PostgreSQLPlatform::class => 'identity',
             ],
-            'auto_mapping' => true,
-            'mappings' => [
-                'App' => [
-                    'type' => 'attribute',
-                    'is_bundle' => false,
-                    'dir' => '%kernel.project_dir%/src/Entity',
-                    'prefix' => 'App\\Entity',
-                    'alias' => 'app',
-                ],
-            ],
         ],
     ],
 
@@ -53,15 +43,13 @@ return App::config([
             ],
         ],
 
-        'framework' => [
-            'cache' => [
-                'pools' => [
-                    'doctrine.result_cache_pool' => [
-                        'adapters' => ['cache.app'],
-                    ],
-                    'doctrine.system_cache_pool' => [
-                        'adapters' => ['cache.system'],
-                    ],
+        'cache' => [
+            'pools' => [
+                'doctrine.result_cache_pool' => [
+                    'adapters' => ['cache.app'],
+                ],
+                'doctrine.system_cache_pool' => [
+                    'adapters' => ['cache.system'],
                 ],
             ],
         ],

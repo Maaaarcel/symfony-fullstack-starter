@@ -12,6 +12,7 @@
 /pnpm-lock.yaml
 /composer.lock
 /config/reference.php
+/config/schema.json
 
 /.php-cs-fixer.php
 /.php-cs-fixer.cache
