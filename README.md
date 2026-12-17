@@ -38,6 +38,12 @@ mkcert -CAROOT
 # Output (example): /home/<user>/.local/share/mkcert
 ```
 
+And start the stack:
+
+```shell
+CAROOT=/home/<user>/.local/share/mkcert docker compose up -d
+```
+
 You can add `CAROOT` to your shell config file (`.bashrc`, `.zshrc`, ...), so you don't have to set it every time you
 start the compose stack:
 
@@ -47,12 +53,6 @@ export CAROOT=/home/<user>/.local/share/mkcert
 
 If `CAROOT` is not set, caddy will use its internal self-signed certificates, causing a security warning in browsers
 (that can be ignored).
-
-And start the stack:
-
-```shell
-CAROOT=/home/<user>/.local/share/mkcert docker compose up -d
-```
 
 ## Component directory layout
 
