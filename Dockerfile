@@ -83,6 +83,18 @@ EOF
 COPY .docker/caddy/tls.Caddyfile /etc/frankenphp/tls.Caddyfile
 COPY .docker/php/app.dev.ini $PHP_INI_DIR/app.conf.d/
 
+ARG UID=1000
+ARG GID=1000
+
+RUN <<-EOF
+	set -eux
+	groupadd --gid "${GID}" app || true
+	useradd --uid "${UID}" --gid "${GID}" app
+	chown -R "${UID}:${GID}" /config/caddy /data/caddy /app
+EOF
+
+USER app
+
 CMD [ "frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile", "--watch" ]
 
 # Builder for the prod FrankenPHP image
