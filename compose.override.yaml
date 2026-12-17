@@ -5,12 +5,14 @@ services:
       target: frankenphp_dev
     volumes:
       - ./:/app
-      - ./.docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./.docker/caddy:/etc/frankenphp:ro
       - ./.docker/php/app.dev.ini:/usr/local/etc/php/app.conf.d/app.dev.ini:ro
+      - ${CAROOT:-./.docker/no-ca}:/etc/dev-ca:ro
     tty: true
     environment:
       CADDY_SERVER_LOG_OPTIONS: 'output discard'
       XDEBUG_MODE: ${XDEBUG_MODE:-off}
+      CADDY_DEV_CA: ${CAROOT:+import ./tls.Caddyfile}
     ports:
       - target: 80
         published: 8001

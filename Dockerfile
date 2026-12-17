@@ -60,8 +60,8 @@ ENV OTEL_METRIC_EXPORT_INTERVAL=""
 
 COPY .docker/php/app.ini $PHP_INI_DIR/app.conf.d/
 COPY --chmod=755 .docker/docker-entrypoint.sh /usr/local/bin/docker-entrypoint
-COPY .docker/Caddyfile /etc/frankenphp/Caddyfile
-COPY .docker/worker.Caddyfile /etc/frankenphp/worker.Caddyfile
+COPY .docker/caddy/Caddyfile /etc/frankenphp/Caddyfile
+COPY .docker/caddy/worker.Caddyfile /etc/frankenphp/worker.Caddyfile
 
 ENTRYPOINT ["docker-entrypoint"]
 
@@ -80,6 +80,7 @@ RUN <<-EOF
 	install-php-extensions xdebug
 EOF
 
+COPY .docker/caddy/tls.Caddyfile /etc/frankenphp/tls.Caddyfile
 COPY .docker/php/app.dev.ini $PHP_INI_DIR/app.conf.d/
 
 CMD [ "frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile", "--watch" ]

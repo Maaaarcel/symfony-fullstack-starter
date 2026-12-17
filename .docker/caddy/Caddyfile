@@ -3,6 +3,8 @@
 
 	{$CADDY_GLOBAL_OPTIONS}
 
+	{$CADDY_DEV_CA}
+
 	frankenphp {
 		{$FRANKENPHP_CONFIG}
 	}

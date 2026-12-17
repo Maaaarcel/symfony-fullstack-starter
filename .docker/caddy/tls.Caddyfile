@@ -1,0 +1,14 @@
+pki {
+    ca local {
+        root {
+            cert /etc/dev-ca/rootCA.pem
+            key /etc/dev-ca/rootCA-key.pem
+        }
+        intermediate {
+            cert /etc/dev-ca/rootCA.pem
+            key /etc/dev-ca/rootCA-key.pem
+        }
+    }
+}
+
+local_certs
